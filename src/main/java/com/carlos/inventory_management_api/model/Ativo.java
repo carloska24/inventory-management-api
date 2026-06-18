@@ -1,14 +1,28 @@
 package com.carlos.inventory_management_api.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ativos")
 public class Ativo {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
     private String categoria;
     private String patrimonio;
     private String status;
     private String localizacao;
     private String responsavel;
+
+    public Ativo() {
+    }
 
     public Ativo(Long id, String nome, String categoria, String patrimonio, String status, String localizacao, String responsavel) {
         this.id = id;
@@ -17,7 +31,6 @@ public class Ativo {
         this.patrimonio = patrimonio;
         this.status = status;
         this.localizacao = localizacao;
-
         this.responsavel = responsavel;
     }
 

@@ -18,6 +18,6 @@ public class AtivoController {
 
     @GetMapping("/ativos")
     public List<Ativo> listarAtivos() {
-        return ativoService.listarAtivos();
+        return ativoService.listarTodos();
     }
 }
