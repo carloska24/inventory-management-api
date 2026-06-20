@@ -18,4 +18,39 @@ public class AtivoService {
     public List<Ativo> listarTodos() {
         return ativoRepository.findAll();
     }
+
+    public Ativo buscarPorId(Long id) {
+        return ativoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ativo não encontrado"));
+    }
+
+    public List<Ativo> buscarPorNome(String nome) {
+        return ativoRepository.findByNomeContainingIgnoreCase(nome);
+    }
+
+    public List<Ativo> buscarPorCategoria(String categoria) {
+        return ativoRepository.findByCategoriaIgnoreCase(categoria);
+    }
+
+    public Ativo cadastrar(Ativo ativo) {
+        return ativoRepository.save(ativo);
+    }
+
+    public Ativo atualizar(Long id, Ativo ativoAtualizado) {
+        Ativo ativo = buscarPorId(id);
+
+        ativo.setNome(ativoAtualizado.getNome());
+        ativo.setCategoria(ativoAtualizado.getCategoria());
+        ativo.setPatrimonio(ativoAtualizado.getPatrimonio());
+        ativo.setStatus(ativoAtualizado.getStatus());
+        ativo.setLocalizacao(ativoAtualizado.getLocalizacao());
+        ativo.setResponsavel(ativoAtualizado.getResponsavel());
+
+        return ativoRepository.save(ativo);
+    }
+
+    public void deletar(Long id) {
+        Ativo ativo = buscarPorId(id);
+        ativoRepository.delete(ativo);
+    }
 }

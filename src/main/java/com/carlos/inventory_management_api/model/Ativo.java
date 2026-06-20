@@ -6,6 +6,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 @Entity
 @Table(name = "ativos")
 public class Ativo {
@@ -14,17 +17,30 @@ public class Ativo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Nome é obrigatório")
+    @Size(min = 3, max = 255, message = "Nome deve ter entre 3 e 255 caracteres")
     private String nome;
+
+    @NotBlank(message = "Categoria é obrigatória")
     private String categoria;
+
+    @NotBlank(message = "Patrimônio é obrigatório")
     private String patrimonio;
+
+    @NotBlank(message = "Status é obrigatório")
     private String status;
+
+    @NotBlank(message = "Localização é obrigatória")
     private String localizacao;
+
+    @NotBlank(message = "Responsável é obrigatório")
     private String responsavel;
 
     public Ativo() {
     }
 
-    public Ativo(Long id, String nome, String categoria, String patrimonio, String status, String localizacao, String responsavel) {
+    public Ativo(Long id, String nome, String categoria, String patrimonio,
+                 String status, String localizacao, String responsavel) {
         this.id = id;
         this.nome = nome;
         this.categoria = categoria;
@@ -60,5 +76,33 @@ public class Ativo {
 
     public String getResponsavel() {
         return responsavel;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public void setPatrimonio(String patrimonio) {
+        this.patrimonio = patrimonio;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setLocalizacao(String localizacao) {
+        this.localizacao = localizacao;
+    }
+
+    public void setResponsavel(String responsavel) {
+        this.responsavel = responsavel;
     }
 }
