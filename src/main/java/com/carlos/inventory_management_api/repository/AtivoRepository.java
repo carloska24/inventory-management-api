@@ -10,5 +10,4 @@ public interface AtivoRepository extends JpaRepository<Ativo, Long> {
     List<Ativo> findByNomeContainingIgnoreCase(String nome);
 
     List<Ativo> findByCategoriaIgnoreCase(String categoria);
-
 }

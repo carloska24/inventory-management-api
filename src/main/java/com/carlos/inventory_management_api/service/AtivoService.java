@@ -2,6 +2,9 @@ package com.carlos.inventory_management_api.service;
 
 import com.carlos.inventory_management_api.model.Ativo;
 import com.carlos.inventory_management_api.repository.AtivoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,6 +20,11 @@ public class AtivoService {
 
     public List<Ativo> listarTodos() {
         return ativoRepository.findAll();
+    }
+
+    public Page<Ativo> listarPaginado(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return ativoRepository.findAll(pageable);
     }
 
     public Ativo buscarPorId(Long id) {
@@ -37,6 +45,7 @@ public class AtivoService {
     }
 
     public Ativo atualizar(Long id, Ativo ativoAtualizado) {
+
         Ativo ativo = buscarPorId(id);
 
         ativo.setNome(ativoAtualizado.getNome());
